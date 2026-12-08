@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>J.A.R.V.I.S. // TACTICAL HUD</title>
+  <style>
+    :root {
+      --bg-void: #02080d;
+      --hud-cyan: #00f0ff;
+      --hud-cyan-dim: rgba(0, 240, 255, 0.25);
+      --hud-amber: #ffae00;
+      --hud-glass: rgba(4, 20, 32, 0.65);
+      --font-mono: 'SF Mono', 'Courier New', Courier, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      background-image: 
+        radial-gradient(circle at 50% 45%, rgba(0, 240, 255, 0.08) 0%, transparent 60%),
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+      color: var(--hud-cyan);
+      font-family: var(--font-mono);
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: env(safe-area-inset-top, 16px) 16px env(safe-area-inset-bottom, 16px) 16px;
+    }
+
+    /* Top Telemetry Header */
+    .hud-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--hud-cyan-dim);
+      padding-bottom: 10px;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hud-badge {
+      border: 1px solid var(--hud-cyan);
+      padding: 2px 6px;
+      background: var(--hud-glass);
+      box-shadow: 0 0 8px var(--hud-cyan-dim);
+    }
+
+    .telemetry-block {
+      text-align: right;
+      line-height: 1.4;
+    }
+
+    /* Center Holographic Canvas */
+    .core-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #jarvisCanvas {
+      width: 300px;
+      height: 300px;
+      cursor: pointer;
+      filter: drop-shadow(0 0 14px rgba(0, 240, 255, 0.45));
+    }
+
+    .core-status {
+      margin-top: 10px;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--hud-cyan);
+      text-shadow: 0 0 6px var(--hud-cyan);
+    }
+
+    /* Terminal Output & Controls */
+    .hud-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .console-box {
+      background: var(--hud-glass);
+      border: 1px solid var(--hud-cyan-dim);
+      border-left: 3px solid var(--hud
